@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema del Agente Viajero</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Problema del Agente Viajero</h1>
+            <p class="description">
+                Esta aplicación resuelve el Problema del Agente Viajero (TSP) encontrando todos los ciclos hamiltonianos 
+                en un grafo y determinando el camino más corto mediante el algoritmo de fuerza bruta.
+            </p>
+        </header>
+        
+        <section class="input-section">
+            <div class="form-group">
+                <label for="nodeCount">Número de nodos (entre 8 y 16):</label>
+                <input type="number" id="nodeCount" min="8" max="16" value="8">
+            </div>
+            
+            <div class="form-group">
+                <label for="graphType">Seleccione el método de entrada:</label>
+                <select id="graphType">
+                    <option value="random">Generar grafo aleatorio</option>
+                    <option value="manual">Ingresar matriz manualmente</option>
+                </select>
+            </div>
+            
+            <div id="matrixInput" class="matrix-input">
+                <p>Ingrese la matriz de distancias (simétrica, diagonal con 0):</p>
+                <div id="matrixContainer"></div>
+            </div>
+            
+            <button id="solveBtn">Resolver Problema</button>
+            
+            <div class="complexity-notice">
+                <strong>Nota sobre complejidad computacional:</strong> Para valores de n mayores a 10, 
+                el cálculo puede tomar varios segundos o minutos debido a la naturaleza factorial (O(n!)) del algoritmo.
+            </div>
+        </section>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Calculando ciclos hamiltonianos. Esto puede tomar varios segundos...</p>
+        </div>
+        
+        <section class="results-section" id="resultsSection">
+            <h2>Resultados</h2>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="cycles">Todos los Ciclos</div>
+                <div class="tab" data-tab="optimal">Ciclo Óptimo</div>
+                <div class="tab" data-tab="matrix">Matriz de Distancias</div>
+                <div class="tab" data-tab="graph">Visualización del Grafo</div>
+            </div>
+            
+            <div class="tab-content active" id="cyclesTab">
+                <h3>Todos los Ciclos Hamiltonianos</h3>
+                <p>Se encontraron <span id="cycleCount">0</span> ciclos hamiltonianos:</p>
+                <div class="cycle-list" id="cycleList"></div>
+            </div>
+            
+            <div class="tab-content" id="optimalTab">
+                <h3>Ciclo Hamiltoniano Óptimo</h3>
+                <p>El ciclo con la distancia total mínima es:</p>
+                <div class="cycle-item optimal-cycle" id="optimalCycle"></div>
+                <p>Distancia total: <strong id="optimalDistance">0</strong></p>
+            </div>
+            
+            <div class="tab-content" id="matrixTab">
+                <h3>Matriz de Distancias</h3>
+                <div id="matrixDisplay"></div>
+            </div>
+            
+            <div class="tab-content" id="graphTab">
+                <h3>Visualización del Grafo</h3>
+                <p>Representación gráfica del problema (los números en las aristas representan las distancias):</p>
+                <div class="graph-container" id="graphContainer">
+                    <canvas id="graphCanvas" width="800" height="400"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Problema del Agente Viajero - Algoritmo de Fuerza Bruta</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
